@@ -1,0 +1,805 @@
+/* Base Styles */
+:root {
+    --primary-color: #000;
+    --secondary-color: #fff;
+    --accent-color: #a0a0a0;
+    --background-color: #f5f5f5;
+    --font-primary: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--primary-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+section:nth-child(odd) {
+    background-color: #e7e7e7;
+}
+
+section:not(.banner-one, .banner-two, .testimonial, .trial) {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.banner-one, .banner-two {
+    background-size: cover;
+    background-position: 0 30%;
+    padding: 250px 0;
+    position: relative;
+    overflow: hidden;
+    color: var(--secondary-color);
+    width: 100%;
+    height: 250px;
+    background-color: var(--primary-color);
+}
+
+/* Button Styles */
+.btn-primary, .btn-secondary, .btn-outline, .btn-sign-up {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 0;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    border: none;
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--secondary-color);
+    border: 1px solid var(--secondary-color);
+}
+
+.btn-sign-up {
+    background-color: transparent;
+    color: var(--secondary-color);
+    border: 1px solid var(--secondary-color);
+}
+
+.btn-primary:hover, .btn-secondary:hover, .btn-outline:hover, .btn-sign-up:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* Header Styles */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    background-color: var(--primary-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo-image {
+    height: 60px;
+    width: auto;
+    object-fit: cover;
+    object-position: center;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul li a {
+    color: var(--secondary-color);
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+nav ul li a {
+    display: inline-block;
+    position: relative;
+}
+
+nav ul li a::after {
+content: '';
+position: absolute;
+width: 100%;
+transform: scaleX(0);
+height: 2px;
+bottom: 0;
+left: 0;
+background-color: var(--secondary-color);
+transform-origin: bottom right;
+transition: transform 0.25s ease-out;
+}
+
+nav ul li a:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+  /* Mobile Menu Toggle Button */
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    cursor: pointer;
+    z-index: 200;
+}
+
+.mobile-menu-toggle span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: var(--secondary-color);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Mobile Navigation */
+.mobile-nav {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    max-width: 300px;
+    height: 100vh;
+    background-color: var(--primary-color);
+    padding: 80px 20px 20px;
+    transition: right 0.3s ease;
+    z-index: 100;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-nav.active {
+    right: 0;
+}
+
+.mobile-nav ul {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.mobile-nav ul li {
+    margin: 15px 0;
+    width: 100%;
+}
+
+.mobile-nav ul li a {
+    display: block;
+    font-size: 18px;
+    padding: 10px 0;
+    width: 100%;
+}
+
+.mobile-nav .btn-sign-up {
+    margin-top: 20px;
+    width: 100%;
+    text-align: center;
+}
+
+/* Overlay for mobile menu */
+.menu-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 90;
+}
+
+.menu-overlay.active {
+    display: block;
+}
+
+/* Hamburger Animation */
+.mobile-menu-toggle.active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.mobile-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-toggle.active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Hero Section */
+.hero {
+    background-image: url("https://www.lexus.co.id/content/dam/lexus-v3-blueprint/models/sedan/ls/mlp/my23/masthead/lexus-ls-mlp-masthead-d.jpg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    color: var(--secondary-color);
+    height: 90vh;
+    /* Remove fixed padding to allow for true vertical centering */
+    padding: 0;
+    /* Add display flex for vertical centering */
+    display: flex;
+    align-items: center;
+}
+  
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+  
+.hero .container {
+    position: relative;
+    z-index: 2;
+    /* Make container full height and use flex for vertical centering */
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+  
+.hero-content {
+    max-width: 600px;
+    /* Add padding to ensure content doesn't touch edges on small screens */
+    padding: 20px 0;
+}
+
+.hero .line {
+    width: 500px;
+    height: 1px;
+    background-color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+  
+.hero h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+  
+.hero p {
+    margin-bottom: 30px;
+    font-size: 18px;
+    max-width: 500px;
+}
+  
+.hero .btn-primary {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    border: none;
+    padding: 14px 28px;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+  
+.hero .btn-primary:hover {
+    background-color: #333;
+}
+
+/* Testimonial Section */
+.testimonial {
+    padding: 60px 0;
+    text-align: center;
+    background-color: var(--background-color);
+}
+
+.testimonial blockquote {
+    font-size: 24px;
+    font-weight: 300;
+    font-style: italic;
+    max-width: 800px;
+    margin: 0 auto 20px;
+}
+
+.testimonial cite {
+    font-style: normal;
+    font-size: 14px;
+    color: var(--accent-color);
+}
+
+/* Features Section */
+.features {
+    padding: 80px 0;
+    background-color: var(--background-color);
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.features .subtitle {
+    font-size: 18px;
+    margin-bottom: 50px;
+    font-weight: 300;
+}
+
+.feature-cards {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.feature-card {
+    flex: 1;
+    min-width: 250px;
+    max-width: 270px;
+    min-height: 325px;
+    height: auto;
+    background-color: var(--secondary-color);
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.feature-card:hover {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transform: scale(1.08);
+    transition: all 0.3s ease;
+}
+
+.feature-icon {
+    width: 100%;
+    height: 150px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.feature-thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.feature-card h3 {
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.see-more {
+    font-size: 14px;
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+/* Highlight Feature Section */
+.takumi-craftmanship {
+    padding: 80px 0;
+    background-color: var(--background-color);
+}
+
+.takumi-craftmanship .container {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.feature-image {
+    flex: 1;
+}
+
+.feature-content {
+    flex: 1;
+}
+
+.takumi-craftmanship .image-placeholder {
+    background-image: url("https://www.lexus.co.id/content/dam/lexus-v3-blueprint/discover-lexus/living-craftsmanship/q2-2023/Img-no-shortcuts.jpg");
+    background-size: cover;
+    background-position: center;
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+    color: var(--secondary-color);
+    width: 100%;
+    height: 300px;
+    background-color: var(--primary-color);
+}
+
+.feature-content h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.feature-content p {
+    margin-bottom: 30px;
+}
+
+/* Value Proposition Section */
+.value-proposition {
+    padding: 80px 0;
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+}
+
+.value-proposition .container {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.value-content {
+    flex: 1;
+}
+
+.value-image {
+    flex: 1;
+}
+
+.value-image .image-placeholder {
+    background-image: url("https://www.lexus.co.id/content/dam/lexus-v3-indonesia/oktober-2022/ls/2017-lexus-ls-500h-sta-13.jpg");
+    background-size: cover;
+    background-position: center;
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+    color: var(--secondary-color);
+    width: 100%;
+    height: 300px;
+    background-color: var(--primary-color);
+}
+
+.value-content h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.value-content p {
+    margin-bottom: 20px;
+}
+
+/* Banner One Section */
+.banner-one {
+    background-image: url("https://lexusenthusiast.com/images/weblog/17-03-07-lexus-interior-glass-hand-pleated.jpg");
+}
+
+/* Banner Two Section */
+.banner-two {
+    background-image: url("https://tmna.aemassets.toyota.com/is/image/toyota/lexus/images/models/ls/2024/design/Lexus-LS-provacativestyle-design-desktop-1440x800-LEX-LSG-MY24-0049.jpg?wid=1440&hei=800");
+}
+
+/* Trial Section */
+.trial {
+    padding: 80px 0;
+    background-color: var(--background-color);
+    text-align: center;
+}
+
+.trial h2 {
+    margin-bottom: 30px;
+    font-size: 24px;
+}
+
+.trial-form {
+    max-width: 400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.trial-form input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    font-family: var(--font-primary);
+}
+
+.trial-form button {
+    width: 100%;
+}
+
+/* Footer */
+footer {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    padding: 60px 0 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-nav {
+    margin-bottom: 40px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.footer-logo {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--secondary-color);
+    display: inline-block;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 14px;
+}
+
+.footer-bottom a {
+    color: var(--secondary-color);
+}
+
+footer .shape-1 {
+    bottom: 20%;
+    left: 10%;
+}
+
+footer .shape-2 {
+    bottom: 10%;
+    right: 10%;
+}
+
+footer .shape-3 {
+    top: 30%;
+    left: 5%;
+}
+
+footer .shape-4 {
+    top: 20%;
+    right: 20%;
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+    .takumi-craftmanship .container, 
+    .value-proposition .container {
+        flex-direction: column;
+    }
+
+    .hero-content, 
+    .hero-image, 
+    .feature-image, 
+    .feature-content, 
+    .value-content, 
+    .value-image {
+        width: 100%;
+        padding-right: 0;
+    }
+
+    .hero-content {
+        padding: 40px 0;
+    }
+    
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-content {
+        margin-bottom: 40px;
+    }
+
+    .feature-image {
+        margin-bottom: 30px;
+    }
+
+    .value-content {
+        margin-bottom: 30px;
+    }
+
+    .feature-cards {
+        justify-content: center;
+    }
+
+    .feature-card {
+        min-width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav ul li {
+        margin: 5px 10px;
+    }
+
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 15px 20px;
+    }
+    
+    .logo {
+        margin-bottom: 0;
+    }
+    
+    .logo-image {
+        height: 40px;
+    }
+    
+    .desktop-nav {
+        display: none;
+    }
+    
+    .mobile-menu-toggle {
+        display: flex;
+    }
+    
+    .mobile-nav {
+        display: block;
+    }
+
+    body::after {
+        content: '';
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 90;
+    }
+    
+    body.menu-open::after {
+        display: block;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+    
+    .hero p {
+        font-size: 16px;
+    }
+
+    .testimonial blockquote {
+        font-size: 20px;
+    }
+
+    .features h2 {
+        font-size: 28px;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero {
+        background-position: 50% 0%;
+    }
+
+    section:not(.hero, .banner, .testimonial, .trial) {
+        height: auto;
+    }
+
+
+    .logo-image {
+        height: 35px;
+    }
+    
+    .line {
+        max-width: 300px;
+    }
+
+    iframe {
+        width: 100%;
+        height: 200px;
+    }
+
+    .banner-one, .banner-two {
+        height: 140px;
+        padding: 140px 0;   
+    }
+    
+    .feature-card {
+        min-width: 100%;
+    }
+
+    .hero {
+        padding: 60px 0;
+        height: 80vh;
+    }
+    
+    .hero h1 {
+        font-size: 30px;
+    }
+    
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .testimonial blockquote {
+        font-size: 18px;
+    }
+}
